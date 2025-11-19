@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road to 600 | 英語弱者のためのTOEIC攻略ガイド</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', '"Poppins"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        },
+                        accent: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Utilities */
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .blob {
+            position: absolute;
+            filter: blur(40px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: move 10s infinite alternate;
+        }
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(20px, -20px) scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-200 selection:text-brand-900">
+
+    <!-- Background Blobs for Decoration -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="blob bg-brand-300 w-96 h-96 rounded-full top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="blob bg-accent-200 w-80 h-80 rounded-full bottom-0 right-0 translate-x-1/3 translate-y-1/3 animation-delay-2000"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-morphism border-b border-slate-200/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <i class="ph-fill ph-rocket-launch text-brand-600 text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">Road to <span class="text-brand-600">600</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#why600" class="text-slate-600 hover:text-brand-600 transition-colors text-sm font-medium">なぜ600点？</a>
+                    <a href="#roadmap" class="text-slate-600 hover:text-brand-600 transition-colors text-sm font-medium">学習ロードマップ</a>
+                    <a href="#daily" class="text-slate-600 hover:text-brand-600 transition-colors text-sm font-medium">単語ガチャ</a>
+                    <a href="#" class="bg-brand-600 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-brand-700 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                        学習を始める
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-brand-600 focus:outline-none p-2">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 border-t border-slate-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#why600" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50">なぜ600点？</a>
+                <a href="#roadmap" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50">学習ロードマップ</a>
+                <a href="#daily" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50">単語ガチャ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-4 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6 relative z-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-100 text-accent-800 text-xs font-bold uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></span>
+                    英語アレルギーでも大丈夫
+                </div>
+                <h1 class="text-4xl lg:text-6xl font-black text-slate-900 leading-tight">
+                    「英語なんて無理」を<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-600">「ちょっと得意」</span>に変える。
+                </h1>
+                <p class="text-lg text-slate-600 leading-relaxed max-w-lg">
+                    難しい文法用語やネイティブのような発音は一旦忘れましょう。<br>
+                    TOEIC 600点は、正しい戦略さえあれば誰でも到達できる「魔法のライン」です。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                    <a href="#roadmap" class="inline-flex justify-center items-center gap-2 px-8 py-4 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                        攻略ルートを見る
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </a>
+                    <a href="#daily" class="inline-flex justify-center items-center gap-2 px-8 py-4 bg-white text-slate-900 border-2 border-slate-200 rounded-xl font-bold hover:border-brand-200 hover:bg-brand-50 transition-all">
+                        今日の単語をチェック
+                    </a>
+                </div>
+            </div>
+            <div class="relative lg:h-full flex justify-center lg:justify-end z-10">
+                <!-- Abstract Illustration Representation -->
+                <div class="relative w-full max-w-md aspect-square">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-200 to-accent-200 rounded-full opacity-30 blur-2xl"></div>
+                    <div class="relative bg-white p-8 rounded-2xl shadow-2xl border border-slate-100 transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex gap-2">
+                                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">SCORE_SHEET.pdf</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-end border-b pb-2">
+                                <span class="text-slate-500 text-sm font-medium">Listening</span>
+                                <span class="text-2xl font-bold text-brand-600">320</span>
+                            </div>
+                            <div class="flex justify-between items-end border-b pb-2">
+                                <span class="text-slate-500 text-sm font-medium">Reading</span>
+                                <span class="text-2xl font-bold text-brand-600">280</span>
+                            </div>
+                            <div class="pt-4 text-center">
+                                <span class="block text-slate-400 text-xs uppercase tracking-widest mb-1">Total Score</span>
+                                <span class="text-5xl font-black text-slate-900">600</span>
+                                <div class="mt-4 inline-flex items-center gap-1 text-sm text-green-600 font-bold bg-green-50 px-3 py-1 rounded-full">
+                                    <i class="ph-fill ph-check-circle"></i> 履歴書記載OK
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating badge -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
+                        <div class="bg-accent-100 p-2 rounded-lg text-accent-600">
+                            <i class="ph-fill ph-trophy text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase">Mission</p>
+                            <p class="text-slate-800 font-bold">脱・英語コンプレックス</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features / Why 600 -->
+    <section id="why600" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">なぜ「600点」を目指すのか？</h2>
+                <p class="text-slate-600">
+                    満点を目指す必要はありません。600点は「英語の基礎ができている」とみなされる、<br class="hidden md:block">
+                    コスパ最強のボーダーラインです。
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:scale-110 transition-transform">
+                        <i class="ph-fill ph-briefcase text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">履歴書の武器になる</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        多くの企業で「英語力あり」と判断される基準が600点。転職や昇進の足切りをクリアできる、最も効率的な目標値です。
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-14 h-14 bg-pink-100 rounded-xl flex items-center justify-center text-pink-600 mb-6 group-hover:scale-110 transition-transform">
+                        <i class="ph-fill ph-stairs text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">中学レベルでOK</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        難しい構文やスラングは不要。中学英語の基礎を固め直し、試験テクニックを少し足すだけで到達可能です。
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center text-teal-600 mb-6 group-hover:scale-110 transition-transform">
+                        <i class="ph-fill ph-smiley text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">自信がつく</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        「自分は英語ができない」という呪縛から解放されます。600点を取れば、その先の700、800点の世界も見えてきます。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="py-20 bg-slate-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-600 font-bold tracking-wider uppercase text-sm">Three Steps</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mt-2">弱者のための<br>最短攻略ロードマップ</h2>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Step 1 -->
+                <div class="flex flex-col md:flex-row gap-6 items-center bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200/60">
+                    <div class="flex-shrink-0 w-full md:w-48 h-32 bg-gradient-to-br from-brand-400 to-indigo-500 rounded-xl flex flex-col items-center justify-center text-white">
+                        <span class="text-sm font-medium opacity-80">STEP 01</span>
+                        <span class="text-2xl font-bold">単語力</span>
+                        <i class="ph-fill ph-book-open-text text-3xl mt-2 opacity-50"></i>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">「金フレ」を信じて回すだけ</h3>
+                        <p class="text-slate-600 mb-4 text-sm">
+                            文法がわからなくても単語がわかれば意味は推測できます。まずは「金のフレーズ」などの頻出単語帳を1冊、ボロボロになるまで繰り返します。書いて覚えるのではなく、見て、聞いて、声に出すこと。
+                        </p>
+                        <div class="flex flex-wrap gap-2 justify-center md:justify-start">
+                            <span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs rounded-full font-medium">目標: 頻出600語</span>
+                            <span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs rounded-full font-medium">1日100語周回</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex flex-col md:flex-row gap-6 items-center bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200/60">
+                    <div class="flex-shrink-0 w-full md:w-48 h-32 bg-gradient-to-br from-teal-400 to-emerald-500 rounded-xl flex flex-col items-center justify-center text-white">
+                        <span class="text-sm font-medium opacity-80">STEP 02</span>
+                        <span class="text-2xl font-bold">リスニング</span>
+                        <i class="ph-fill ph-headphones text-3xl mt-2 opacity-50"></i>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Part 1・2で点を稼ぐ</h3>
+                        <p class="text-slate-600 mb-4 text-sm">
+                            長文を聞き取る必要はありません。短い会話のPart 1と2を徹底的に対策します。「ディクテーション（書き取り）」よりも「シャドーイング（真似して発音）」が効果的。
+                        </p>
+                        <div class="flex flex-wrap gap-2 justify-center md:justify-start">
+                            <span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs rounded-full font-medium">Part1,2重点</span>
+                            <span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs rounded-full font-medium">耳を慣らす</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex flex-col md:flex-row gap-6 items-center bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200/60">
+                    <div class="flex-shrink-0 w-full md:w-48 h-32 bg-gradient-to-br from-orange-400 to-rose-500 rounded-xl flex flex-col items-center justify-center text-white">
+                        <span class="text-sm font-medium opacity-80">STEP 03</span>
+                        <span class="text-2xl font-bold">時間配分</span>
+                        <i class="ph-fill ph-clock-countdown text-3xl mt-2 opacity-50"></i>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">「捨てる勇気」を持つ</h3>
+                        <p class="text-slate-600 mb-4 text-sm">
+                            600点狙いなら、難問は解かなくていいんです。Part 7の長文は、塗り絵（適当にマーク）になってもOK。簡単な問題を確実に正解するリズムと時間管理を模試で練習しましょう。
+                        </p>
+                        <div class="flex flex-wrap gap-2 justify-center md:justify-start">
+                            <span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs rounded-full font-medium">難問は捨てる</span>
+                            <span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs rounded-full font-medium">マークシートに慣れる</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Vocab Section (Gacha) -->
+    <section id="daily" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+            <div class="inline-block p-3 bg-slate-800 rounded-full mb-6 border border-slate-700">
+                <i class="ph-fill ph-lightning text-accent-400 text-2xl"></i>
+            </div>
+            <h2 class="text-3xl font-bold mb-4">今日の重要単語ガチャ</h2>
+            <p class="text-slate-400 mb-10">1日1回運試し。600点必須の単語が出るよ。</p>
+
+            <!-- Card Container -->
+            <div class="max-w-md mx-auto bg-white text-slate-900 rounded-2xl p-8 shadow-2xl min-h-[300px] flex flex-col justify-center items-center relative transition-all" id="vocab-card">
+                
+                <!-- Initial State -->
+                <div id="gacha-start" class="text-center w-full">
+                    <div class="text-6xl mb-6">🎁</div>
+                    <button onclick="playGacha()" class="w-full py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-lg transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+                        ガチャを回す
+                        <i class="ph-bold ph-arrows-clockwise"></i>
+                    </button>
+                </div>
+
+                <!-- Result State (Hidden initially) -->
+                <div id="gacha-result" class="hidden w-full animate-fade-in-up">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 block">TOEIC Essential</span>
+                    <h3 id="word-en" class="text-4xl font-black text-brand-900 mb-2 tracking-tight"></h3>
+                    <div class="h-1 w-12 bg-accent-400 mx-auto mb-4 rounded-full"></div>
+                    
+                    <!-- Blur overlay for answer -->
+                    <div class="relative cursor-pointer group" onclick="revealAnswer()">
+                        <div id="answer-blur" class="absolute inset-0 bg-slate-100 flex items-center justify-center rounded-lg backdrop-blur-sm z-10 transition-opacity duration-300">
+                            <span class="text-xs font-bold text-slate-500 flex items-center gap-1 group-hover:text-brand-600">
+                                <i class="ph-bold ph-eye"></i> タップして意味を見る
+                            </span>
+                        </div>
+                        <p id="word-jp" class="text-2xl font-bold text-slate-700 py-4"></p>
+                    </div>
+                    
+                    <p id="word-ex" class="text-sm text-slate-500 mt-4 italic border-t border-slate-100 pt-4"></p>
+
+                    <button onclick="resetGacha()" class="mt-6 text-sm text-slate-400 hover:text-brand-600 font-medium underline decoration-dotted">
+                        もう一度回す
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="ph-fill ph-rocket-launch text-brand-600 text-xl"></i>
+                        <span class="font-bold text-lg text-slate-900">Road to 600</span>
+                    </div>
+                    <p class="text-slate-500 text-sm leading-relaxed max-w-xs">
+                        英語が苦手な人のための、等身大のTOEIC攻略サイト。無理せず、無駄なく、600点を目指しましょう。
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-4">Menu</h4>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li><a href="#" class="hover:text-brand-600">ホーム</a></li>
+                        <li><a href="#why600" class="hover:text-brand-600">なぜ600点？</a></li>
+                        <li><a href="#roadmap" class="hover:text-brand-600">学習法</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li><a href="#" class="hover:text-brand-600">プライバシーポリシー</a></li>
+                        <li><a href="#" class="hover:text-brand-600">お問い合わせ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-100 pt-8 text-center text-xs text-slate-400">
+                &copy; 2024 Road to 600. Designed for English Learners.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Vocab Data
+        const vocabList = [
+            { en: "Appointment", jp: "予約、約束", ex: "I have a doctor's appointment." },
+            { en: "Available", jp: "利用可能な、空いている", ex: "Are you available tomorrow?" },
+            { en: "Candidate", jp: "候補者", ex: "He is the best candidate for the job." },
+            { en: "Contract", jp: "契約（書）", ex: "Please sign the contract." },
+            { en: "Equipment", jp: "機器、装備", ex: "We need new office equipment." },
+            { en: "Estimate", jp: "見積もり", ex: "Can you give me an estimate?" },
+            { en: "Branch", jp: "支店", ex: "Our Tokyo branch is open." },
+            { en: "Inventory", jp: "在庫", ex: "Check the inventory list." },
+            { en: "Refund", jp: "返金", ex: "I'd like to request a refund." },
+            { en: "Postpone", jp: "延期する", ex: "The meeting was postponed." }
+        ];
+
+        // Gacha Logic
+        function playGacha() {
+            const startView = document.getElementById('gacha-start');
+            const resultView = document.getElementById('gacha-result');
+            const card = document.getElementById('vocab-card');
+            
+            // Simple loading effect
+            startView.innerHTML = '<div class="animate-spin text-4xl">🎲</div>';
+            
+            setTimeout(() => {
+                startView.classList.add('hidden');
+                resultView.classList.remove('hidden');
+                
+                // Pick random word
+                const randomWord = vocabList[Math.floor(Math.random() * vocabList.length)];
+                
+                document.getElementById('word-en').textContent = randomWord.en;
+                document.getElementById('word-jp').textContent = randomWord.jp;
+                document.getElementById('word-ex').textContent = `Example: "${randomWord.ex}"`;
+                
+                // Reset blur
+                document.getElementById('answer-blur').style.opacity = '1';
+                document.getElementById('answer-blur').style.pointerEvents = 'auto';
+
+            }, 600);
+        }
+
+        function revealAnswer() {
+            const blur = document.getElementById('answer-blur');
+            blur.style.opacity = '0';
+            blur.style.pointerEvents = 'none';
+        }
+
+        function resetGacha() {
+            const startView = document.getElementById('gacha-start');
+            const resultView = document.getElementById('gacha-result');
+            
+            // Restore Start View HTML because we overwrote it with spinner
+            startView.innerHTML = `
+                <div class="text-6xl mb-6">🎁</div>
+                <button onclick="playGacha()" class="w-full py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-lg transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+                    ガチャを回す
+                    <i class="ph-bold ph-arrows-clockwise"></i>
+                </button>
+            `;
+
+            resultView.classList.add('hidden');
+            startView.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
